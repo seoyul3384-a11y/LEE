@@ -2,7 +2,25 @@ document.addEventListener('DOMContentLoaded', () => {
     // --------------------------------------------------------
     // Curtain Intro Animation Sequence
     // --------------------------------------------------------
-    // Intro Animation Removed
+    // --------------------------------------------------------
+    // Curtain Intro Animation Sequence (Paper Tear)
+    // --------------------------------------------------------
+    const introOverlay = document.getElementById('intro-overlay');
+
+    if (introOverlay) {
+        document.body.classList.add('no-scroll');
+
+        // Start animation after a brief moment
+        setTimeout(() => {
+            document.body.classList.add('start-intro');
+        }, 100);
+
+        // Remove overlay from DOM after animation completes
+        setTimeout(() => {
+            introOverlay.remove();
+            document.body.classList.remove('no-scroll');
+        }, 2200); // 0.1s delay + 0.5s anim delay + 1.5s duration + buffer
+    }
 
     // Create Lightbox Elements
     const lightbox = document.createElement('div');

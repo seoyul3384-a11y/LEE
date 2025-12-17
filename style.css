@@ -769,3 +769,142 @@ a {
         animation-delay: 0.8s;
     }
 }
+
+/* ------------------------------------------------------------
+   Paper Tear Intro Animation
+   ------------------------------------------------------------ */
+#intro-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    display: flex;
+    pointer-events: none;
+    /* Allow clicks to pass through after animation */
+}
+
+.paper-half {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    background-color: #faf9f6;
+    /* Same paper color as layout */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    will-change: transform;
+}
+
+.paper-half.left {
+    justify-content: flex-end;
+    /* Align text to the tear edge */
+    z-index: 2;
+    /* Ensure tear overlaps cleanly if needed */
+    filter: drop-shadow(5px 0 10px rgba(0, 0, 0, 0.1));
+}
+
+.paper-half.right {
+    justify-content: flex-start;
+    /* Align text to the tear edge */
+    z-index: 1;
+}
+
+/* Tear Edge - Jagged Clip Path */
+.paper-half.left {
+    --tear-size: 30px;
+    clip-path: polygon(0% 0%, 100% 0%,
+            calc(100% - var(--tear-size)) 5%, 100% 10%,
+            calc(100% - var(--tear-size)) 15%, 100% 20%,
+            calc(100% - var(--tear-size)) 25%, 100% 30%,
+            calc(100% - var(--tear-size)) 35%, 100% 40%,
+            calc(100% - var(--tear-size)) 45%, 100% 50%,
+            calc(100% - var(--tear-size)) 55%, 100% 60%,
+            calc(100% - var(--tear-size)) 65%, 100% 70%,
+            calc(100% - var(--tear-size)) 75%, 100% 80%,
+            calc(100% - var(--tear-size)) 85%, 100% 90%,
+            calc(100% - var(--tear-size)) 95%, 100% 100%,
+            0% 100%);
+    margin-right: -1px;
+    /* Avoid sub-pixel gap */
+}
+
+.paper-half.right {
+    --tear-size: 30px;
+    /* Inverse match rough alignment */
+    clip-path: polygon(var(--tear-size) 0%, 100% 0%, 100% 100%,
+            var(--tear-size) 100%,
+            0% 95%, var(--tear-size) 90%,
+            0% 85%, var(--tear-size) 80%,
+            0% 75%, var(--tear-size) 70%,
+            0% 65%, var(--tear-size) 60%,
+            0% 55%, var(--tear-size) 50%,
+            0% 45%, var(--tear-size) 40%,
+            0% 35%, var(--tear-size) 30%,
+            0% 25%, var(--tear-size) 20%,
+            0% 15%, var(--tear-size) 10%,
+            0% 5%);
+    margin-left: -28px;
+    /* overlap the tear size slightly */
+}
+
+
+.intro-text {
+    font-family: var(--font-heading);
+    font-size: 8rem;
+    font-weight: 800;
+    color: #1a1a1a;
+    line-height: 1;
+    white-space: nowrap;
+    padding: 0 10px;
+}
+
+/* Check responsive size for text */
+@media (max-width: 768px) {
+    .intro-text {
+        font-size: 4rem;
+    }
+}
+
+/* Animations */
+@keyframes tearLeft {
+    0% {
+        transform: translateX(0) rotate(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(-120%) rotate(-5deg);
+        opacity: 0;
+    }
+}
+
+@keyframes tearRight {
+    0% {
+        transform: translateX(0) rotate(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(120%) rotate(5deg);
+        opacity: 0;
+    }
+}
+
+body.start-intro .paper-half.left {
+    animation: tearLeft 1.5s cubic-bezier(0.6, 0.04, 0.98, 0.335) forwards;
+    animation-delay: 0.5s;
+    /* Short delay before tear */
+}
+
+body.start-intro .paper-half.right {
+    animation: tearRight 1.5s cubic-bezier(0.6, 0.04, 0.98, 0.335) forwards;
+    animation-delay: 0.5s;
+}
+
+/* Ensure no scroll during intro */
+body.no-scroll {
+    overflow: hidden;
+}
