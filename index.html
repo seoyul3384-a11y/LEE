@@ -8,32 +8,69 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Patrick+Hand&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Nanum+Pen+Script&family=Patrick+Hand&display=swap"
         rel="stylesheet">
 </head>
 
 <body>
+    <!-- Intro Removed -->
+
     <div class="notebook-layout">
         <!-- Vertical Guidelines -->
         <div class="guide-line left"></div>
         <div class="guide-line right"></div>
 
+        <header class="top-nav animate-on-scroll">
+            <div class="brand">STUDIO SEOYUL</div>
+            <nav class="nav-links">
+                <a href="#work" class="active">Work</a>
+                <a href="#about">About</a>
+                <a href="#index">Index</a>
+            </nav>
+            <div class="contact-link">hello@seoyul.design</div>
+        </header>
+
         <main class="content-wrapper">
-            <!-- Hero Section -->
-            <section class="hero-section">
-                <div class="hero-text">
-                    <span class="greeting-subtitle">01 — Introduction</span>
-                    <h1>Hello, I'm <span class="accent-text">Seoyul</span>.<br>Designer &amp;<br>Creator.</h1>
-                    <div class="hero-actions">
-                        <a href="#gallery" class="subtle-btn">Gallery</a>
-                        <span class="separator">/</span>
-                        <a href="#projects" class="subtle-btn">Projects</a>
-                        <span class="separator">/</span>
-                        <a href="#about" class="subtle-btn">About Me</a>
-                    </div>
+            <!-- Hero Section Swiss Style -->
+            <section class="hero-section swiss-layout">
+                <div class="hero-left">
+                    <div class="project-label reveal-text hero-delay-1">Project</div>
+                    <h1 class="swiss-title reveal-text hero-delay-2">SEOYUL<br>PORTFOLIO</h1>
+                    <span class="page-number reveal-text hero-delay-3">(01)</span>
                 </div>
-                <div class="hero-visual">
-                    <img src="images/hero.jpg" alt="Profile Visual" class="featured-image">
+
+                <div class="hero-right">
+                    <div class="hero-description">
+                        <div class="desc-label reveal-text hero-delay-4">Description</div>
+                        <p class="reveal-text hero-delay-5">We build brand identities that merge strategic thinking with
+                            timeless aesthetics. Through
+                            research-driven concepts and bold visual execution, we shape brands that resonate across
+                            industries and audiences.</p>
+                    </div>
+
+                    <div class="hero-meta-grid reveal-text hero-delay-6">
+                        <div class="meta-item">
+                            <span class="meta-label">Year</span>
+                            <span class="meta-value">2025</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Project type</span>
+                            <span class="meta-value">Product Design</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Services</span>
+                            <div class="meta-value-list">
+                                <span>Brand Strategy</span>
+                                <span>Visual Identity</span>
+                                <span>Art Direction</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual-wide reveal-text hero-delay-7">
+                        <img src="images/hero.jpg" alt="Seoyul Portfolio Visual" class="featured-image-wide">
+                    </div>
                 </div>
             </section>
 
@@ -41,24 +78,24 @@
 
             <!-- Gallery Preview Section -->
             <section id="gallery" class="gallery-section">
-                <div class="section-header">
+                <div class="section-header animate-on-scroll">
                     <span class="section-number">02</span>
                     <h2>Gallery Preview</h2>
                 </div>
                 <div class="gallery-grid">
-                    <div class="gallery-item">
+                    <div class="gallery-item animate-on-scroll">
                         <div class="image-box">
                             <img src="images/gallery-1.jpg" alt="Abstract Concept" class="grid-image">
                         </div>
                         <span class="caption">Memory of Blue</span>
                     </div>
-                    <div class="gallery-item">
+                    <div class="gallery-item animate-on-scroll">
                         <div class="image-box">
                             <img src="images/gallery-2.jpg" alt="UI Experiment" class="grid-image">
                         </div>
                         <span class="caption">Connection</span>
                     </div>
-                    <div class="gallery-item">
+                    <div class="gallery-item animate-on-scroll">
                         <div class="image-box">
                             <img src="images/project-1.jpg" alt="Photography" class="grid-image">
                         </div>
@@ -71,12 +108,12 @@
 
             <!-- Projects Highlight Section -->
             <section id="projects" class="projects-section">
-                <div class="section-header">
+                <div class="section-header animate-on-scroll">
                     <span class="section-number">03</span>
                     <h2>Selected Projects</h2>
                 </div>
 
-                <article class="project-card">
+                <article class="project-card animate-on-scroll">
                     <div class="project-info">
                         <h3>Summer Days</h3>
                         <p>Cinematic storytelling through color and composition.</p>
@@ -87,7 +124,7 @@
                     </div>
                 </article>
 
-                <article class="project-card reverse">
+                <article class="project-card reverse animate-on-scroll">
                     <div class="project-info">
                         <h3>Urban Solitude</h3>
                         <p>Exploring the quiet moments in city life.</p>
@@ -97,7 +134,7 @@
                         <img src="images/hero.jpg" alt="Urban Solitude Project" class="project-image">
                     </div>
                 </article>
-                <article class="project-card">
+                <article class="project-card animate-on-scroll">
                     <div class="project-info">
                         <h3>Epro Air Wireless</h3>
                         <p>Universal design headset for everyone. Comfort meet style.</p>

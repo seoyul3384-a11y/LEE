@@ -1,16 +1,21 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // --------------------------------------------------------
+    // Curtain Intro Animation Sequence
+    // --------------------------------------------------------
+    // Intro Animation Removed
+
     // Create Lightbox Elements
     const lightbox = document.createElement('div');
     lightbox.id = 'lightbox';
     lightbox.className = 'lightbox';
-    
+
     const lightboxImg = document.createElement('img');
     lightboxImg.className = 'lightbox-img';
-    
+
     const closeBtn = document.createElement('span');
     closeBtn.className = 'lightbox-close';
     closeBtn.innerHTML = '&times;';
-    
+
     lightbox.appendChild(lightboxImg);
     lightbox.appendChild(closeBtn);
     document.body.appendChild(lightbox);
@@ -36,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     closeBtn.addEventListener('click', closeLightbox);
-    
+
     lightbox.addEventListener('click', (e) => {
         if (e.target !== lightboxImg) {
             closeLightbox();
@@ -49,4 +54,24 @@ document.addEventListener('DOMContentLoaded', () => {
             closeLightbox();
         }
     });
+
+    // --------------------------------------------------------
+    // Scroll Animation Observer
+    // --------------------------------------------------------
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target); // Only animate once
+            }
+        });
+    }, observerOptions);
+
+    const animatedElements = document.querySelectorAll('.animate-on-scroll');
+    animatedElements.forEach(el => observer.observe(el));
 });
