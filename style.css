@@ -877,7 +877,7 @@ a {
 
     100% {
         transform: translateX(-120%) rotate(-5deg);
-        opacity: 0;
+        opacity: 1;
     }
 }
 
@@ -889,7 +889,7 @@ a {
 
     100% {
         transform: translateX(120%) rotate(5deg);
-        opacity: 0;
+        opacity: 1;
     }
 }
 
